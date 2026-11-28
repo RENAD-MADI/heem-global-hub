@@ -1,0 +1,106 @@
+/* =========================================================
+   responsive.css — الشاشات المتوسطة والتابلت والجوال
+   ========================================================= */
+
+@media (max-width: 1400px) {
+  .nav a { padding: 8px 9px; font-size: 14px; }
+}
+
+@media (max-width: 1280px) {
+  /* القائمة تتحول لزر ☰ قبل ما تضيق وتنكسر الكلمات */
+  .nav { display: none; }
+  .burger { display: grid; }
+  .header__cta { margin-inline-start: auto; }
+  .nav.is-open {
+    display: flex; flex-direction: column; position: fixed; inset: var(--header-h) 12px auto 12px;
+    padding: 14px; gap: 2px; background: rgb(255 255 255 / 96%); backdrop-filter: blur(14px);
+    border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); white-space: normal;
+  }
+  .nav.is-open a { padding: 14px 16px; font-size: 17px; }
+}
+@media (max-width: 1120px) {
+  .header__cta { display: none; }
+  .burger { margin-inline-start: auto; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .why { grid-template-columns: 1fr; gap: 20px; }
+  .tracks-block, .residency, .philosophy, .holding__top { grid-template-columns: 1fr; }
+  .holding__logo { max-width: 260px; justify-self: start; }
+  .eco { gap: 8px; }
+  .eco__item { padding: 8px 8px 12px; }
+  .eco__item span { display: none; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .team__grid { grid-template-columns: repeat(3, 1fr); }
+  .member--lead { grid-column: auto; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__grid > .footer__brand { grid-column: 1 / -1; }
+  .showcase__body { grid-template-columns: 320px 1fr; }
+}
+
+@media (max-width: 860px) {
+  /* الغلاف: النص فوق والشعار تحت */
+  .hero { height: 260vh; }
+  .hero__sticky { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; padding-top: calc(var(--header-h) + 20px); }
+  .hero__title { font-size: clamp(38px, 11vw, 62px); line-height: 1.4; margin-block: 12px 14px; }
+  .hero__ctas { margin-top: 22px; }
+  .hero__chips { display: none; }
+  .emblem__stage { width: min(62vw, 330px); }
+  .explode-labels { right: auto; left: 50%; top: auto; bottom: 7vh; transform: translateX(-50%); grid-template-columns: 1fr 1fr; gap: 8px; width: calc(100% - 32px); }
+  .explode-labels li { font-size: 12px; padding: 7px 10px; gap: 7px; }
+  .explode-lines { display: none; }
+  .hero__caption { bottom: auto; top: calc(var(--header-h) + 16px); font-size: 17px; }
+  .scroll-hint { display: none; }
+
+  .paths, .tiers, .howinfo, .offscript__inner, .residency__cols { grid-template-columns: 1fr; }
+  .path { min-height: 0; }
+  .tracks4 { grid-template-columns: repeat(2, 1fr); }
+
+  /* في الواجهة: الصورة فوق والنص تحت */
+  .feature { grid-template-columns: 1fr; position: relative; top: auto; gap: 18px; } /* البطاقات طويلة على الجوال، فبدون تكديس */
+  .feature__media { order: -1; }
+  .feature__logo { height: 44px; margin-block: 8px 6px; }
+  .feature__logo img { max-height: 44px; }
+  .feature__desc { margin-block: 10px 16px; font-size: 15px; }
+
+  /* المعرض: قائمة، والمعاينة تنفتح تحت المشروع المختار */
+  .showcase__body { grid-template-columns: 1fr; }
+  .viewer { position: static; margin: 8px 0 14px; padding: 12px; border-radius: 20px; }
+  .viewer__zoom img { max-height: none; }
+
+  .stepper__dots { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .stepper__bar { display: none; }
+  .stepper__dots button { width: 38px; height: 38px; font-size: 14px; }
+
+  .features { grid-template-columns: 1fr; }
+  .eco { grid-template-columns: repeat(3, 1fr); }
+  .team__grid { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 520px) {
+  .brand__text b { font-size: 13px; }
+  .stats { gap: 10px; }
+  .stat { padding: 22px 18px; }
+  .stage { width: 80vw; }
+  .journey__meter span { font-size: 32px; }
+  .btn--lg { --pad: 16px 26px; font-size: 16px; }
+  .builder { flex-direction: column; gap: 6px; border-radius: 18px; padding: 12px 18px; }
+  .eco { grid-template-columns: repeat(2, 1fr); }
+  .os-stats { grid-template-columns: 1fr 1fr; }
+  .pitem__btn { grid-template-columns: 28px 1fr 56px; padding: 11px 10px; }
+}
+
+/* ===== تحسينات التوافق مع كل المقاسات ===== */
+/* التابلت: مسافة بين أزرار الغلاف والشعار، والفوتر عمودين بدل عمود طويل */
+@media (max-width: 860px) {
+  .hero__copy { padding-bottom: 24px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+  .footer__grid > .footer__brand { grid-column: 1 / -1; }
+  .footer__legal { gap: 6px 20px; }
+}
+/* الجوال الصغير: عمود واحد، وروابط السعودية عمودين متساويين */
+@media (max-width: 520px) {
+  .footer__grid { grid-template-columns: 1fr; }
+  .footer__saudi { grid-template-columns: 1fr 1fr; white-space: normal; }
+  .footer__legal { flex-direction: column; }
+}
